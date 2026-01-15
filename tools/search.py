@@ -10,7 +10,7 @@ def internet_search(
     max_results: int = 5,
     topic: Literal["general", "news", "finance"] = "general",
     include_raw_content: bool = False,
-) -> List[Dict[str, Any]]:
+) -> dict:
     """
     Perform an internet search using Tavily.
 

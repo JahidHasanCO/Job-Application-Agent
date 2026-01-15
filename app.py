@@ -1,9 +1,3 @@
-"""
-Job Application Assistant - Main Streamlit Application
-
-This is the entry point for the Job Application Assistant application.
-It orchestrates the UI components and core functionality.
-"""
 import streamlit as st
 from config.settings import settings
 from core.agent import build_agent
@@ -85,6 +79,7 @@ def main():
             
             # Process jobs
             raw_jobs = extract_jobs_from_text(final_text)
+            print(raw_jobs)
             jobs_list = normalize_jobs(raw_jobs)
             st.session_state.jobs_df = pd.DataFrame(jobs_list) if jobs_list else None
             

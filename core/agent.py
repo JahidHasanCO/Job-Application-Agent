@@ -18,18 +18,17 @@ def build_agent():
         {
             "name": "job-search-agent",
             "description": "Searches the web to find 5 relevant job postings and returns them in structured JSON format",
-            "instructions": JOB_SEARCH_PROMPT
+            "system_prompt": JOB_SEARCH_PROMPT,
+            "tools": [internet_search],
         },
         {
             "name": "cover-letter-writer-agent",
             "description": "Writes personalized cover letters for each job posting found",
-            "instructions": COVER_LETTER_PROMPT
+            "system_prompt": COVER_LETTER_PROMPT
         },
     ]
 
     return create_deep_agent(
         model=llm,
-        tools=[internet_search],
         subagents=subagents,
-        system_prompt="You are job search agent"
     )
